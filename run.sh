@@ -19,8 +19,10 @@ if [ ! -x ".venv/bin/python" ] || ! ./.venv/bin/python -c "import fastapi, uvico
 fi
 
 if [ -f ".env" ]; then
+    set -a
     # shellcheck disable=SC1091
     source .env || true
+    set +a
 fi
 
 PORT="${1:-${PORT:-8080}}"

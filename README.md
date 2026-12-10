@@ -34,8 +34,12 @@ cd tail-pass
 # Run the lightweight bootstrap installer:
 # - Checks for python3, python3-venv, and python3-pip (prompts to install with sudo if missing)
 # - Creates/repairs .venv and installs FastAPI, Uvicorn, SQLModel, AsyncSSH, etc. inside .venv
+# - Detects port conflicts (e.g. Headscale on 8080) and saves PORT to .env
+# - Prompts to install and start tail-pass.service via systemd (or pass --service for unattended install)
 chmod +x install.sh run.sh
 ./install.sh
+# Or non-interactive systemd service install:
+# ./install.sh --service --port 8085
 ```
 
 To start the server later at any time (Always uses `.venv/bin/python -m uvicorn` so system `/usr/bin/uvicorn` never conflicts):
