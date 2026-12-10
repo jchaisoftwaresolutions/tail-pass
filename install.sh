@@ -112,6 +112,16 @@ EOF
     sudo systemctl enable tail-pass.service
     sudo systemctl restart tail-pass.service
 
+    echo -n -e "${CYAN}Waiting for Tail-Pass to start listening on port ${target_port}...${NC}"
+    for _ in $(seq 1 30); do
+        if port_in_use "$target_port"; then
+            break
+        fi
+        echo -n "."
+        sleep 1
+    done
+    echo ""
+
     local host_ip
     host_ip="$(hostname -I 2>/dev/null | awk '{print $1}' || echo 'localhost')"
     host_ip="${host_ip:-localhost}"
